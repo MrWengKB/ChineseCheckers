@@ -6,7 +6,7 @@
   <title>纯粹中国跳棋 · ChineseCheckers</title>
   <meta name="description" content="纯粹、无广告、规则严谨的中国跳棋网页应用。支持 1P 人机对弈与 2P 本地双人、标准相邻跳与远距对称跳切换、闲置角禁停校验与占坑三回合判胜。" />
   <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
-  <link rel="stylesheet" href="./style.css?v=20261221-2" />
+  <link rel="stylesheet" href="./style.css?v=20261221-3" />
 </head>
 <body>
   <div class="app-shell">
@@ -26,6 +26,7 @@
           <button class="mode-tab" data-mode="2p" role="tab" aria-selected="false">2P 双人</button>
         </div>
         <button id="btnSound" class="icon-btn" title="音效开关" aria-label="音效开关">🔊</button>
+        <button id="btnFullscreen" class="icon-btn" title="全屏模式" aria-label="全屏模式">⛶</button>
         <button id="btnMobileDrawer" class="icon-btn mobile-only" title="规则与记录" aria-label="规则与记录">☰</button>
       </div>
     </header>
@@ -103,7 +104,10 @@
               <span id="turnDot" class="piece-chip red sm"></span>
               <span id="turnLabel">红方行棋</span>
             </div>
-            <div id="engineStatus" class="engine-status">AI：标准</div>
+            <div class="status-right">
+              <div id="engineStatus" class="engine-status">AI：标准</div>
+              <button id="btnExitFullscreen" class="icon-btn fs-exit-btn hidden" title="退出全屏" aria-label="退出全屏">✕</button>
+            </div>
           </div>
 
           <!-- Anti-stall Camp-Block Banner -->
@@ -205,6 +209,6 @@
   <!-- Toast Notification -->
   <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
 
-  <script type="module" src="./js/main.js?v=20261221-2"></script>
+  <script type="module" src="./js/main.js?v=20261221-3"></script>
 </body>
 </html>

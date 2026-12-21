@@ -88,6 +88,8 @@ const dom = {
   boardContainer: document.getElementById('boardContainer'),
   modeTabs: document.querySelectorAll('.mode-tab'),
   btnSound: document.getElementById('btnSound'),
+  btnFullscreen: document.getElementById('btnFullscreen'),
+  btnExitFullscreen: document.getElementById('btnExitFullscreen'),
   btnMobileDrawer: document.getElementById('btnMobileDrawer'),
   btnCloseDrawer: document.getElementById('btnCloseDrawer'),
   sidePanel: document.getElementById('sidePanel'),
@@ -720,6 +722,56 @@ function bindEvents() {
     saveSettings(settings);
     syncSettingsUI();
     if (settings.soundEnabled) sound.playSelect();
+  });
+
+  // Fullscreen toggle (native Fullscreen API + CSS full-viewport fallback for iOS Safari)
+  let cssFullscreen = false;
+  const setFullscreenUI = (active) => {
+    cssFullscreen = active;
+    document.body.classList.toggle('is-fullscreen', active);
+    dom.btnExitFullscreen.classList.toggle('hidden', !active);
+    dom.btnFullscreen.title = active ? '退出全屏' : '全屏模式';
+  };
+
+  const enterFullscreen = () => {
+    setFullscreenUI(true);
+    const root = document.documentElement;
+    if (root.requestFullscreen) {
+      root.requestFullscreen().catch(() => {});
+    } else if (root.webkitRequestFullscreen) {
+      root.webkitRequestFullscreen();
+    }
+  };
+
+  const exitFullscreen = () => {
+    setFullscreenUI(false);
+    if (document.fullscreenElement && document.exitFullscreen) {
+      document.exitFullscreen().catch(() => {});
+    } else if (document.webkitFullscreenElement && document.webkitExitFullscreen) {
+      document.webkitExitFullscreen();
+    }
+  };
+
+  dom.btnFullscreen.addEventListener('click', () => {
+    if (cssFullscreen) exitFullscreen();
+    else enterFullscreen();
+  });
+  dom.btnExitFullscreen.addEventListener('click', exitFullscreen);
+
+  const onNativeFsChange = () => {
+    const isNativeFs = Boolean(
+      document.fullscreenElement || document.webkitFullscreenElement
+    );
+    if (!isNativeFs && cssFullscreen) {
+      setFullscreenUI(false);
+    }
+  };
+  document.addEventListener('fullscreenchange', onNativeFsChange);
+  document.addEventListener('webkitfullscreenchange', onNativeFsChange);
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && cssFullscreen) {
+      exitFullscreen();
+    }
   });
 
   // Undo & Restart
