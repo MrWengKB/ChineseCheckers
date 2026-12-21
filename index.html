@@ -6,7 +6,7 @@
   <title>纯粹中国跳棋 · ChineseCheckers</title>
   <meta name="description" content="纯粹、无广告、规则严谨的中国跳棋网页应用。支持 1P 人机对弈与 2P 本地双人、标准相邻跳与远距对称跳切换、闲置角禁停校验与占坑三回合判胜。" />
   <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
-  <link rel="stylesheet" href="./style.css" />
+  <link rel="stylesheet" href="./style.css?v=20261221-2" />
 </head>
 <body>
   <div class="app-shell">
@@ -97,7 +97,7 @@
       <!-- Center: 121-Hole Hex Star Board Stage -->
       <section class="board-stage">
         <div class="board-card">
-          <!-- Compact Top Status Strip -->
+          <!-- Overlay Top Status Corners (uses empty upper corners of hexagram) -->
           <div class="status-strip">
             <div class="turn-indicator">
               <span id="turnDot" class="piece-chip red sm"></span>
@@ -114,12 +114,12 @@
 
           <!-- SVG Board Container -->
           <div id="boardContainer" class="board-container"></div>
-        </div>
 
-        <!-- Primary Action Bar -->
-        <div class="action-bar">
-          <button id="btnUndo" class="btn" disabled>↩ 悔棋</button>
-          <button id="btnRestart" class="btn">↻ 重新开始</button>
+          <!-- Overlay Bottom Action Corners (uses empty lower corners of hexagram) -->
+          <div class="action-bar">
+            <button id="btnUndo" class="btn" disabled>↩ 悔棋</button>
+            <button id="btnRestart" class="btn">↻ 重新开始</button>
+          </div>
         </div>
       </section>
 
@@ -205,6 +205,6 @@
   <!-- Toast Notification -->
   <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
 
-  <script type="module" src="./js/main.js"></script>
+  <script type="module" src="./js/main.js?v=20261221-2"></script>
 </body>
 </html>

@@ -367,57 +367,77 @@ body {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 8px;
   min-width: 0;
 }
 
 .board-card {
+  position: relative;
   width: 100%;
   background: var(--surface);
   border: 1px solid var(--border);
   border-radius: var(--radius);
-  padding: 8px 10px 10px;
+  padding: 6px;
   box-shadow: var(--shadow-md);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
 }
 
 .status-strip {
+  position: absolute;
+  top: 10px;
+  left: 12px;
+  right: 12px;
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 8px;
-  margin-bottom: 4px;
-  padding: 0 4px;
+  pointer-events: none;
+  z-index: 5;
 }
 
 .turn-indicator {
   display: flex;
   align-items: center;
-  gap: 8px;
-  font-size: 14px;
+  gap: 7px;
+  font-size: 13.5px;
   font-weight: 700;
+  background: rgba(255, 253, 248, 0.88);
+  padding: 4px 10px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  pointer-events: auto;
 }
 
 .engine-status {
   font-size: 12px;
   color: var(--text-muted);
-  background: var(--surface-soft);
+  background: rgba(242, 234, 220, 0.92);
   padding: 4px 10px;
   border-radius: 999px;
+  pointer-events: auto;
 }
 
 .camp-banner {
+  position: absolute;
+  top: 46px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(92%, 440px);
   display: flex;
   align-items: center;
   gap: 8px;
-  background: var(--warn-bg);
+  background: rgba(254, 243, 199, 0.96);
   border: 1px solid var(--warn-border);
   color: var(--warn);
-  font-size: 12.5px;
+  font-size: 12px;
   font-weight: 600;
-  padding: 7px 12px;
+  padding: 6px 12px;
   border-radius: 10px;
-  margin-bottom: 6px;
-  line-height: 1.45;
+  line-height: 1.4;
+  z-index: 6;
+  box-shadow: var(--shadow-sm);
 }
 
 .board-container {
@@ -430,7 +450,7 @@ body {
 }
 
 .cc-board-svg {
-  height: min(calc(100dvh - 156px), calc(100vw - 24px));
+  height: min(calc(100dvh - 82px), calc(100vw - 24px));
   width: auto;
   max-width: 100%;
   aspect-ratio: 568 / 644;
@@ -456,14 +476,24 @@ body {
   }
 }
 
-/* Action Bar */
+/* Action Bar (uses empty lower-left & lower-right corners of hexagram) */
 .action-bar {
+  position: absolute;
+  bottom: 10px;
+  left: 12px;
+  right: 12px;
   display: flex;
   align-items: center;
-  justify-content: center;
-  gap: 10px;
-  width: 100%;
-  max-width: 660px;
+  justify-content: space-between;
+  pointer-events: none;
+  z-index: 5;
+}
+
+.action-bar .btn {
+  pointer-events: auto;
+  padding: 7px 14px;
+  font-size: 13px;
+  background: rgba(255, 253, 248, 0.92);
 }
 
 .btn {
@@ -728,13 +758,30 @@ body {
   }
 
   .board-card {
-    padding: 8px 4px 8px;
+    padding: 4px 2px;
   }
 
   .cc-board-svg {
-    width: 100%;
+    width: min(100%, calc((100dvh - 76px) * 568 / 644));
     height: auto;
-    max-height: calc(100dvh - 146px);
+    max-height: calc(100dvh - 76px);
+  }
+
+  .status-strip {
+    top: 8px;
+    left: 8px;
+    right: 8px;
+  }
+
+  .action-bar {
+    bottom: 8px;
+    left: 8px;
+    right: 8px;
+  }
+
+  .action-bar .btn {
+    padding: 6px 11px;
+    font-size: 12.5px;
   }
 
   .side-panel {
