@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>纯粹中国跳棋 · ChineseCheckers</title>
+  <meta name="description" content="纯粹、无广告、规则严谨的中国跳棋网页应用。支持 1P 人机对弈与 2P 本地双人、标准相邻跳与远距对称跳切换、闲置角禁停校验与占坑三回合判胜。" />
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Top Header -->
+    <header class="app-header">
+      <div class="brand">
+        <img class="brand-icon" src="./favicon.svg" alt="ChineseCheckers 图标" width="38" height="38" />
+        <div class="brand-text">
+          <h1>纯粹中国跳棋</h1>
+          <span class="brand-sub">121 孔经典星盘 · 无广告本地运行</span>
+        </div>
+      </div>
+
+      <div class="header-actions">
+        <div class="mode-tabs" role="tablist" aria-label="对弈模式">
+          <button class="mode-tab active" data-mode="1p" role="tab" aria-selected="true">1P 人机</button>
+          <button class="mode-tab" data-mode="2p" role="tab" aria-selected="false">2P 双人</button>
+        </div>
+        <button id="btnSound" class="icon-btn" title="音效开关" aria-label="音效开关">🔊</button>
+        <button id="btnMobileDrawer" class="icon-btn mobile-only" title="规则与记录" aria-label="规则与记录">☰</button>
+      </div>
+    </header>
+
+    <!-- Main 3-column Responsive Workspace -->
+    <main class="workspace">
+      <!-- Left Status & Progress Panel (Desktop) -->
+      <aside class="left-panel">
+        <div class="panel-card">
+          <div class="panel-head">
+            <h2>当前对局</h2>
+            <span id="ruleBadge" class="badge badge-rule">标准相邻跳</span>
+          </div>
+
+          <div class="turn-card">
+            <div class="turn-row">
+              <span id="leftTurnChip" class="piece-chip red"></span>
+              <div>
+                <div id="leftTurnText" class="turn-main">红方行棋</div>
+                <div id="leftSubText" class="turn-sub">第 1 手 · 轮到你行棋</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Progress meters -->
+          <div class="progress-section">
+            <h3>入窝进度</h3>
+            <div class="progress-item">
+              <div class="progress-label">
+                <span><i class="piece-chip xs red"></i> 红方（目标：上三角）</span>
+                <strong id="p1Count">0 / 10</strong>
+              </div>
+              <div class="progress-track">
+                <div id="p1Bar" class="progress-fill red" style="width: 0%"></div>
+              </div>
+            </div>
+            <div class="progress-item">
+              <div class="progress-label">
+                <span><i class="piece-chip xs blue"></i> 蓝方（目标：下三角）</span>
+                <strong id="p2Count">0 / 10</strong>
+              </div>
+              <div class="progress-track">
+                <div id="p2Bar" class="progress-fill blue" style="width: 0%"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Visual Legend -->
+          <div class="legend-section">
+            <h3>落点标识</h3>
+            <ul class="legend-list">
+              <li><span class="leg-dot step"></span> 相邻单步（1 格）</li>
+              <li><span class="leg-dot jump"></span> 合法跳跃落点（单跳 / 连跳）</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="panel-card rule-summary-card">
+          <div class="panel-head">
+            <h2>当前规则</h2>
+          </div>
+          <p id="ruleSummaryText" class="rule-desc"></p>
+          <p class="rule-desc rule-desc-sub">
+            <strong>占坑三回合判胜</strong>：己方 9 子入窝且对方仍有 1 子赖在目标区连续 3 回合不移出，直接判己方获胜。
+          </p>
+        </div>
+      </aside>
+
+      <!-- Center: 121-Hole Hex Star Board Stage -->
+      <section class="board-stage">
+        <div class="board-card">
+          <!-- Compact Top Status Strip -->
+          <div class="status-strip">
+            <div class="turn-indicator">
+              <span id="turnDot" class="piece-chip red sm"></span>
+              <span id="turnLabel">红方行棋</span>
+            </div>
+            <div id="engineStatus" class="engine-status">AI：标准</div>
+          </div>
+
+          <!-- Anti-stall Camp-Block Banner -->
+          <div id="campBanner" class="camp-banner hidden" role="status">
+            <span class="camp-icon">⚠️</span>
+            <span id="campBannerText"></span>
+          </div>
+
+          <!-- SVG Board Container -->
+          <div id="boardContainer" class="board-container"></div>
+        </div>
+
+        <!-- Primary Action Bar -->
+        <div class="action-bar">
+          <button id="btnUndo" class="btn" disabled>↩ 悔棋</button>
+          <button id="btnRestart" class="btn">↻ 重新开始</button>
+        </div>
+      </section>
+
+      <!-- Right: Rules Settings & Move History -->
+      <aside class="side-panel" id="sidePanel">
+        <div class="mobile-drawer-head mobile-only">
+          <h2>规则设置与记录</h2>
+          <button id="btnCloseDrawer" class="icon-btn" aria-label="关闭">✕</button>
+        </div>
+
+        <!-- Match & Rule Settings Card -->
+        <div class="panel-card">
+          <div class="panel-head">
+            <h2>规则与设置</h2>
+            <span id="modeBadge" class="badge badge-mode">1P 人机</span>
+          </div>
+
+          <div class="form-row">
+            <label>跳跃方式</label>
+            <div class="segmented" id="jumpSelector">
+              <button type="button" data-jump="classic" class="seg-btn active">标准相邻跳</button>
+              <button type="button" data-jump="super" class="seg-btn">远距对称跳</button>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <label>闲置十洞三角</label>
+            <div class="segmented" id="neutralSelector">
+              <button type="button" data-neutral="forbid" class="seg-btn active">禁止停留</button>
+              <button type="button" data-neutral="allow" class="seg-btn">允许停留</button>
+            </div>
+          </div>
+
+          <div class="form-row" id="difficultyRow">
+            <label for="selectDifficulty">AI 难度</label>
+            <select id="selectDifficulty" class="select-input"></select>
+          </div>
+          <p id="difficultyDesc" class="field-hint"></p>
+
+          <div class="form-row" id="sideRow">
+            <label>我方执子</label>
+            <div class="segmented" id="sideSelector">
+              <button type="button" data-side="1" class="seg-btn active">红方先手</button>
+              <button type="button" data-side="2" class="seg-btn">蓝方后手</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Move History Card -->
+        <div class="panel-card history-card">
+          <div class="panel-head">
+            <h2>行棋记录 <span id="moveCountBadge" class="muted-count">(0 手)</span></h2>
+          </div>
+          <div id="moveHistoryList" class="move-history-list">
+            <div class="empty-history">尚未行棋，点击己方棋子开始对弈</div>
+          </div>
+        </div>
+      </aside>
+    </main>
+  </div>
+
+  <!-- Game Over Modal -->
+  <div id="gameOverModal" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <div class="modal-icon">🏆</div>
+      <h2 id="modalTitle">红方获胜</h2>
+      <p id="modalDesc" class="modal-desc"></p>
+      <div class="modal-actions">
+        <button id="btnModalReview" class="btn">查看盘面</button>
+        <button id="btnModalRestart" class="btn btn-primary">再来一局</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+
+  <script type="module" src="./js/main.js"></script>
+</body>
+</html>
