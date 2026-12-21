@@ -79,7 +79,7 @@ export class BoardView {
   _buildSVG() {
     this.container.innerHTML = '';
     const svg = el('svg', {
-      viewBox: `0 0 ${VIEW_W} ${VIEW_H}`,
+      viewBox: '16 8 568 644',
       class: 'cc-board-svg',
       role: 'img',
       'aria-label': '中国跳棋 121 孔六角星棋盘',
