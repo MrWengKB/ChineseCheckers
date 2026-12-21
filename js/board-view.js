@@ -108,28 +108,65 @@ export class BoardView {
     holeNeutralGrad.appendChild(el('stop', { offset: '100%', 'stop-color': '#bfb098' }));
     defs.appendChild(holeNeutralGrad);
 
-    // P1 Red marble piece gradient
-    const redGrad = el('radialGradient', { id: 'pieceRed', cx: '34%', cy: '28%', r: '68%' });
-    redGrad.appendChild(el('stop', { offset: '0%', 'stop-color': '#f87171' }));
-    redGrad.appendChild(el('stop', { offset: '42%', 'stop-color': '#c0392b' }));
-    redGrad.appendChild(el('stop', { offset: '100%', 'stop-color': '#7f1d1d' }));
+    // P1 Ruby Glass Marble gradients
+    const redGrad = el('radialGradient', { id: 'pieceRed', cx: '36%', cy: '32%', r: '66%' });
+    redGrad.appendChild(el('stop', { offset: '0%', 'stop-color': '#ff8a80', 'stop-opacity': '0.94' }));
+    redGrad.appendChild(el('stop', { offset: '38%', 'stop-color': '#d62828', 'stop-opacity': '0.92' }));
+    redGrad.appendChild(el('stop', { offset: '76%', 'stop-color': '#9b111e', 'stop-opacity': '0.96' }));
+    redGrad.appendChild(el('stop', { offset: '100%', 'stop-color': '#5c0710', 'stop-opacity': '0.99' }));
     defs.appendChild(redGrad);
 
-    // P2 Blue marble piece gradient
-    const blueGrad = el('radialGradient', { id: 'pieceBlue', cx: '34%', cy: '28%', r: '68%' });
-    blueGrad.appendChild(el('stop', { offset: '0%', 'stop-color': '#60a5fa' }));
-    blueGrad.appendChild(el('stop', { offset: '42%', 'stop-color': '#2563eb' }));
-    blueGrad.appendChild(el('stop', { offset: '100%', 'stop-color': '#1e3a8a' }));
+    const redCaustic = el('radialGradient', { id: 'causticRed', cx: '62%', cy: '68%', r: '48%' });
+    redCaustic.appendChild(el('stop', { offset: '0%', 'stop-color': '#ff9e80', 'stop-opacity': '0.78' }));
+    redCaustic.appendChild(el('stop', { offset: '55%', 'stop-color': '#ff5252', 'stop-opacity': '0.28' }));
+    redCaustic.appendChild(el('stop', { offset: '100%', 'stop-color': '#ff5252', 'stop-opacity': '0' }));
+    defs.appendChild(redCaustic);
+
+    const redSwirl = el('linearGradient', { id: 'swirlRed', x1: '0%', y1: '0%', x2: '100%', y2: '100%' });
+    redSwirl.appendChild(el('stop', { offset: '0%', 'stop-color': '#fff1f0', 'stop-opacity': '0.72' }));
+    redSwirl.appendChild(el('stop', { offset: '50%', 'stop-color': '#ff6b6b', 'stop-opacity': '0.52' }));
+    redSwirl.appendChild(el('stop', { offset: '100%', 'stop-color': '#ffd6d6', 'stop-opacity': '0.18' }));
+    defs.appendChild(redSwirl);
+
+    // P2 Sapphire Glass Marble gradients
+    const blueGrad = el('radialGradient', { id: 'pieceBlue', cx: '36%', cy: '32%', r: '66%' });
+    blueGrad.appendChild(el('stop', { offset: '0%', 'stop-color': '#7dd3fc', 'stop-opacity': '0.94' }));
+    blueGrad.appendChild(el('stop', { offset: '38%', 'stop-color': '#2563eb', 'stop-opacity': '0.92' }));
+    blueGrad.appendChild(el('stop', { offset: '76%', 'stop-color': '#1d4ed8', 'stop-opacity': '0.96' }));
+    blueGrad.appendChild(el('stop', { offset: '100%', 'stop-color': '#0f2263', 'stop-opacity': '0.99' }));
     defs.appendChild(blueGrad);
+
+    const blueCaustic = el('radialGradient', { id: 'causticBlue', cx: '62%', cy: '68%', r: '48%' });
+    blueCaustic.appendChild(el('stop', { offset: '0%', 'stop-color': '#93c5fd', 'stop-opacity': '0.82' }));
+    blueCaustic.appendChild(el('stop', { offset: '55%', 'stop-color': '#38bdf8', 'stop-opacity': '0.3' }));
+    blueCaustic.appendChild(el('stop', { offset: '100%', 'stop-color': '#38bdf8', 'stop-opacity': '0' }));
+    defs.appendChild(blueCaustic);
+
+    const blueSwirl = el('linearGradient', { id: 'swirlBlue', x1: '0%', y1: '0%', x2: '100%', y2: '100%' });
+    blueSwirl.appendChild(el('stop', { offset: '0%', 'stop-color': '#e0f2fe', 'stop-opacity': '0.76' }));
+    blueSwirl.appendChild(el('stop', { offset: '50%', 'stop-color': '#60a5fa', 'stop-opacity': '0.52' }));
+    blueSwirl.appendChild(el('stop', { offset: '100%', 'stop-color': '#bae6fd', 'stop-opacity': '0.18' }));
+    defs.appendChild(blueSwirl);
+
+    // Specular gloss gradient
+    const glossGrad = el('linearGradient', { id: 'marbleGloss', x1: '0%', y1: '0%', x2: '0%', y2: '100%' });
+    glossGrad.appendChild(el('stop', { offset: '0%', 'stop-color': '#ffffff', 'stop-opacity': '0.92' }));
+    glossGrad.appendChild(el('stop', { offset: '100%', 'stop-color': '#ffffff', 'stop-opacity': '0.08' }));
+    defs.appendChild(glossGrad);
+
+    // Clip path for interior marble swirl
+    const marbleClip = el('clipPath', { id: 'marbleClip' });
+    marbleClip.appendChild(el('circle', { cx: '0', cy: '0', r: '13.9' }));
+    defs.appendChild(marbleClip);
 
     // Subtle board drop shadow
     const boardShadow = el('filter', { id: 'boardShadow', x: '-10%', y: '-10%', width: '120%', height: '120%' });
     boardShadow.appendChild(el('feDropShadow', { dx: '0', dy: '6', stdDeviation: '8', 'flood-color': '#3d2912', 'flood-opacity': '0.16' }));
     defs.appendChild(boardShadow);
 
-    // Piece drop shadow
-    const pieceShadow = el('filter', { id: 'pieceShadow', x: '-30%', y: '-30%', width: '160%', height: '160%' });
-    pieceShadow.appendChild(el('feDropShadow', { dx: '0', dy: '2.5', stdDeviation: '2', 'flood-color': '#1f140a', 'flood-opacity': '0.35' }));
+    // Glass marble drop shadow
+    const pieceShadow = el('filter', { id: 'pieceShadow', x: '-35%', y: '-35%', width: '170%', height: '170%' });
+    pieceShadow.appendChild(el('feDropShadow', { dx: '1.2', dy: '3.2', stdDeviation: '2.2', 'flood-color': '#1f1208', 'flood-opacity': '0.38' }));
     defs.appendChild(pieceShadow);
 
     svg.appendChild(defs);
@@ -280,6 +317,7 @@ export class BoardView {
   }
 
   _createPieceNode(player, x, y, options = {}) {
+    const isP1 = player === P1;
     const g = el('g', {
       transform: `translate(${x.toFixed(1)}, ${y.toFixed(1)})`,
       class: `piece-group player-${player}${options.selected ? ' selected' : ''}`,
@@ -290,7 +328,7 @@ export class BoardView {
         el('circle', {
           cx: '0',
           cy: '0',
-          r: '18.5',
+          r: '18.6',
           fill: 'none',
           stroke: '#f59e0b',
           'stroke-width': '3',
@@ -299,28 +337,94 @@ export class BoardView {
       );
     }
 
-    const r = options.scale ? (14.4 * options.scale).toFixed(2) : '14.4';
+    // Subtle colored caustic light cast on the board to the bottom-right of the marble
+    g.appendChild(
+      el('ellipse', {
+        cx: '3.2',
+        cy: '4.6',
+        rx: '11.5',
+        ry: '9.5',
+        fill: isP1 ? 'rgba(239, 68, 68, 0.22)' : 'rgba(59, 130, 246, 0.24)',
+      })
+    );
+
+    // Main translucent glass sphere
     g.appendChild(
       el('circle', {
         cx: '0',
         cy: '0',
-        r,
-        fill: player === P1 ? 'url(#pieceRed)' : 'url(#pieceBlue)',
-        stroke: player === P1 ? '#7f1d1d' : '#1e3a8a',
-        'stroke-width': '1.2',
+        r: '14.5',
+        fill: isP1 ? 'url(#pieceRed)' : 'url(#pieceBlue)',
+        stroke: isP1 ? 'rgba(92, 7, 16, 0.65)' : 'rgba(15, 34, 99, 0.65)',
+        'stroke-width': '0.9',
         filter: 'url(#pieceShadow)',
       })
     );
 
-    // Specular marble highlight
+    // Internal cat's-eye glass ribbon / swirl (clipped inside sphere)
+    const inner = el('g', { 'clip-path': 'url(#marbleClip)' });
+    inner.appendChild(
+      el('path', {
+        d: isP1
+          ? 'M -11,-4 C -4,-10 5,-2 11,-5 C 7,4 -2,10 -10,5 C -6,1 -2,-1 -11,-4 Z'
+          : 'M -10,5 C -3,10 6,3 11,-4 C 5,-9 -4,-3 -11,-5 C -5,0 -3,2 -10,5 Z',
+        fill: isP1 ? 'url(#swirlRed)' : 'url(#swirlBlue)',
+      })
+    );
+    inner.appendChild(
+      el('path', {
+        d: isP1
+          ? 'M -9,1 C -3,-5 4,0 9,-2'
+          : 'M -9,-1 C -2,5 5,0 9,-2',
+        fill: 'none',
+        stroke: 'rgba(255, 255, 255, 0.5)',
+        'stroke-width': '1.6',
+        'stroke-linecap': 'round',
+      })
+    );
+
+    // Bottom-right internal refraction glow (transmitted light)
+    inner.appendChild(
+      el('circle', {
+        cx: '0',
+        cy: '0',
+        r: '14.2',
+        fill: isP1 ? 'url(#causticRed)' : 'url(#causticBlue)',
+      })
+    );
+    g.appendChild(inner);
+
+    // Crisp top-left glass specular crescent
     g.appendChild(
       el('ellipse', {
-        cx: '-4.2',
-        cy: '-5',
-        rx: '4.6',
-        ry: '3',
-        transform: 'rotate(-28 -4.2 -5)',
-        fill: 'rgba(255,255,255,0.42)',
+        cx: '-4.8',
+        cy: '-5.8',
+        rx: '5.4',
+        ry: '3.1',
+        transform: 'rotate(-34 -4.8 -5.8)',
+        fill: 'url(#marbleGloss)',
+      })
+    );
+
+    // Tiny pinpoint sparkle
+    g.appendChild(
+      el('circle', {
+        cx: '-7.6',
+        cy: '-2.6',
+        r: '1.35',
+        fill: 'rgba(255, 255, 255, 0.85)',
+      })
+    );
+
+    // Subtle glass inner rim reflection
+    g.appendChild(
+      el('circle', {
+        cx: '0',
+        cy: '0',
+        r: '13.6',
+        fill: 'none',
+        stroke: 'rgba(255, 255, 255, 0.24)',
+        'stroke-width': '0.9',
       })
     );
 
