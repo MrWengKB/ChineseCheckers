@@ -23,6 +23,7 @@ const DEFAULT_SETTINGS = {
   mode: '1p', // '1p' | '2p'
   jumpMode: 'classic', // 'classic' | 'super'
   forbidNeutralStop: true,
+  showHints: true,
   aiLevel: 'standard', // 'easy' | 'standard' | 'advanced'
   humanSide: P1, // P1 (Red, first) | P2 (Blue, second)
   soundEnabled: true,
@@ -40,6 +41,8 @@ function loadSettings() {
         typeof parsed.forbidNeutralStop === 'boolean'
           ? parsed.forbidNeutralStop
           : true,
+      showHints:
+        typeof parsed.showHints === 'boolean' ? parsed.showHints : true,
       aiLevel: AI_LEVELS[parsed.aiLevel] ? parsed.aiLevel : 'standard',
       humanSide: parsed.humanSide === P2 ? P2 : P1,
       soundEnabled:
@@ -112,6 +115,8 @@ const dom = {
   // Settings controls
   jumpSelector: document.getElementById('jumpSelector'),
   neutralSelector: document.getElementById('neutralSelector'),
+  hintSelector: document.getElementById('hintSelector'),
+  legendSection: document.getElementById('legendSection'),
   difficultyRow: document.getElementById('difficultyRow'),
   selectDifficulty: document.getElementById('selectDifficulty'),
   difficultyDesc: document.getElementById('difficultyDesc'),
@@ -172,7 +177,7 @@ const boardView = new BoardView(dom.boardContainer, {
 });
 
 function handleCellHover(cellId) {
-  if (isAnimating || isAIThinking || winner || selectedId === -1) {
+  if (!settings.showHints || isAnimating || isAIThinking || winner || selectedId === -1) {
     boardView.renderHoverPreview(null);
     return;
   }
@@ -211,6 +216,15 @@ function handleCellClick(cellId) {
     boardView.renderHoverPreview(null);
     renderAll();
   } else if (selectedId !== -1) {
+    if (!settings.showHints && clickedPiece === 0) {
+      sound.playInvalid();
+      if (settings.forbidNeutralStop && CELLS[cellId].zone === 'neutral') {
+        showToast('闲置三角禁止停留');
+      } else {
+        showToast('该位置不可达');
+      }
+      return;
+    }
     // Clicked empty non-legal cell -> deselect
     selectedId = -1;
     selectedMoves = [];
@@ -550,7 +564,7 @@ function renderAll() {
   boardView.render({
     board,
     selectedId,
-    legalMoves: selectedMoves,
+    legalMoves: settings.showHints ? selectedMoves : [],
     lastMove,
     forbidNeutralStop: settings.forbidNeutralStop,
   });
@@ -576,6 +590,15 @@ function syncSettingsUI() {
     const val = btn.dataset.neutral === 'forbid';
     btn.classList.toggle('active', val === settings.forbidNeutralStop);
   });
+
+  // Hint toggle segmented buttons
+  dom.hintSelector.querySelectorAll('.seg-btn').forEach((btn) => {
+    const val = btn.dataset.hint === 'on';
+    btn.classList.toggle('active', val === settings.showHints);
+  });
+  if (dom.legendSection) {
+    dom.legendSection.classList.toggle('hidden', !settings.showHints);
+  }
 
   // 1P-only controls
   const is1P = settings.mode === '1p';
@@ -652,6 +675,20 @@ function bindEvents() {
     syncSettingsUI();
     renderAll();
     showToast(nextForbid ? '闲置四角已设为：禁止停留（可连跳借道）' : '闲置四角已设为：允许停留');
+  });
+
+  // Reachable destinations & jump path hints toggle
+  dom.hintSelector.addEventListener('click', (e) => {
+    const btn = e.target.closest('.seg-btn');
+    if (!btn) return;
+    const nextShow = btn.dataset.hint === 'on';
+    if (nextShow === settings.showHints) return;
+    settings.showHints = nextShow;
+    saveSettings(settings);
+    boardView.renderHoverPreview(null);
+    syncSettingsUI();
+    renderAll();
+    showToast(nextShow ? '已开启路线与可达位置提示' : '已关闭提示：纯粹自主思考模式');
   });
 
   // AI difficulty

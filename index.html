@@ -74,7 +74,7 @@
           </div>
 
           <!-- Visual Legend -->
-          <div class="legend-section">
+          <div class="legend-section" id="legendSection">
             <h3>落点标识</h3>
             <ul class="legend-list">
               <li><span class="leg-dot step"></span> 相邻单步（1 格）</li>
@@ -150,6 +150,14 @@
             <div class="segmented" id="neutralSelector">
               <button type="button" data-neutral="forbid" class="seg-btn active">禁止停留</button>
               <button type="button" data-neutral="allow" class="seg-btn">允许停留</button>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <label>路线 / 可达位置提示</label>
+            <div class="segmented" id="hintSelector">
+              <button type="button" data-hint="on" class="seg-btn active">开启提示</button>
+              <button type="button" data-hint="off" class="seg-btn">关闭提示</button>
             </div>
           </div>
 
